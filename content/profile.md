@@ -35,6 +35,7 @@ I contributed to [**801-30B-A3B-Base**](https://github.com/GAIR-NLP/801-30B), a 
       <ul>
         <li><strong>Efficient long context training:</strong> Implemented efficient long context CP algorithms for DeepSeek V4 and GLM 5.3 Flash family; Optimized kernels under long context; Implemented a sampler that balances attention workloads across data-parallel ranks; Authored <a href="https://github.com/GAIR-NLP/801-30B/blob/main/report.pdf#page=22">&sect;7.1 of the technical report</a>.</li>
         <li><strong>Training infrastructure:</strong> Worked closely with the pretraining team to investigate training issues and implement features. Worked on model support, kernel optimization, dataloader, VL training implementation, checkpoint export and reviewed related pull requests.</li>
+        <li><strong>Training reliability:</strong> Developed fault detection and rapid recovery mechanisms for large-scale distributed training, enabling timely identification of training failures and fast restoration.</li>
         <li><strong>Data acquisition and retrieval:</strong> Crawled hundreds of terabytes of raw PDF data and helped scale the midtraining data retrieval pipeline.</li>
         <li><strong>Data processing and synthesis:</strong> Built PDF and code data processing and retrieval pipelines, and capability-oriented data synthesis pipelines.</li>
       </ul>
