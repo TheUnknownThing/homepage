@@ -6,12 +6,11 @@ updated: November 2026
 
 ## Open Source
 
-### NeoFRP
-**[GitHub](https://github.com/RayZh-hs/neofrp)**
+### In-house Distributed LLM Training Framework *(open-sourcing soon)*
 
-A lightweight reverse proxy (Fast Reverse Proxy style) for tunneling internal services, achieving 70% higher throughput than the original FRP under the same setting.
+A highly optimized, PyTorch-based distributed training framework powering thousands of GPUs for large-scale LLM pretraining. Contributed to long-context Context Parallelism, kernel optimization, attention-balanced data sampling, model support, VL training, and fault recovery.
 
-*Technologies: Go, Networking*
+*Technologies: Python, PyTorch, Distributed Training*
 
 ---
 

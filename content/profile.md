@@ -71,9 +71,9 @@ I contributed to [**801-30B-A3B-Base**](https://github.com/GAIR-NLP/801-30B), a 
 
 ## Selected Projects
 
+- **In-house Distributed LLM Training Framework** *(open-sourcing soon)* — Contributor to a highly optimized, PyTorch-based pretraining framework powering thousands of GPUs, focusing on long-context Context Parallelism, kernel optimization, attention-balanced data sampling, and rapid fault recovery.
 - [**RCompiler**](https://github.com/theunknownthing/RCompiler) — A C++ compiler for a subset of Rust with SSA/IR optimizations including `mem2reg`, SCCP, ADCE, strength reduction, and function inlining.
 - [**R10K-CPU**](https://github.com/theunknownthing/R10K-CPU) — An RV32I CPU with MIPS R10K-style out-of-order execution implemented in [assassyn](https://github.com/synthesys-lab/assassyn).
-- [**NeoFRP**](https://github.com/RayZh-hs/neofrp) — A lightweight reverse proxy achieving 70% higher throughput than the original FRP under the same setting.
 
 ## Navigate
 
