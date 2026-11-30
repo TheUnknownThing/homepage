@@ -179,35 +179,50 @@
       }
 
       @media print {
+        @page {
+          margin: 0.42in 0.55in;
+        }
         html {
           --bgcolor-outer: #fff;
           --bgcolor: #fff;
           --color: #000;
-          --hr-color: rgba(0, 0, 0, 0);
-          font-size: 0.98rem;
+          --hr-color: rgba(0, 0, 0, 0.12);
+          font-size: 0.88rem;
         }
         main {
           max-width: initial;
           margin: 0;
-          padding-top: 0.3rem;
+          padding-top: 0;
         }
         main > * {
           padding-left: 0;
           padding-right: 0;
         }
-        /* a {
-        text-decoration: underline;
-      } */
         section {
-          padding-top: 0.6rem;
-          padding-bottom: 0.4rem;
+          padding-top: 0.42rem;
+          padding-bottom: 0.32rem;
         }
-        section > ol > li:not(:last-child) {
-          margin: 0.3rem 0;
+        p,
+        li {
+          margin: 0.2rem 0;
+        }
+        section > ol > li,
+        .projects-section > ol > li,
+        .experience-section > ol > li {
+          margin-top: 0.25rem;
+          margin-bottom: 0.25rem;
+          padding-top: 0.2rem;
+          break-inside: avoid;
+        }
+        h2 {
+          font-size: 1.15rem;
         }
         h2,
         h3 {
           break-after: avoid;
+        }
+        .no-print {
+          display: none !important;
         }
       }
 
@@ -297,7 +312,7 @@
             display: flex;
             flex-direction: column;
             align-items: flex-end;
-            gap: 0.3rem;
+            gap: 0.25rem;
             font-size: 0.95rem;
           "
         >
@@ -306,6 +321,15 @@
           >
           <a href="https://acm.sjtu.edu.cn/~theunknownthing/"
             >acm.sjtu.edu.cn/~theunknownthing/</a
+          >
+          <a
+            href="https://github.com/theunknownthing"
+            target="_blank"
+            rel="noopener noreferrer"
+            >github.com/theunknownthing</a
+          >
+          <a href="./Hanning_Wang_CV.pdf" class="no-print" download
+            >Download PDF</a
           >
         </div>
       </section>
@@ -318,7 +342,7 @@
               href="https://acm.sjtu.edu.cn"
               target="_blank"
               rel="noopener noreferrer"
-              >ACM Honors Class (2024–Present)</a
+              >ACM Honors Class (2024&ndash;Present)</a
             ></strong
           > at
           <a
@@ -326,9 +350,10 @@
             target="_blank"
             rel="noopener noreferrer"
             >Shanghai Jiao Tong University</a
-          >, working on <strong>data and systems for large-scale LLM
-          pretraining</strong>, including data acquisition, processing, and
-          synthesis, and efficient long-context training.
+          >, working on <strong>systems and data for large-scale LLM
+          pretraining</strong>, including efficient long-context training,
+          distributed training infrastructure, and large-scale data acquisition,
+          processing, and synthesis.
         </p>
       </section>
       <section>
@@ -349,7 +374,7 @@
                   >ACM Class</a
                 >)
               </span>
-              <span>2024 - Present</span>
+              <span>Sep 2024 &ndash; Jun 2028 (Expected)</span>
             </p>
             <p>Overall GPA: 4.0 / 4.3</p>
           </li>
@@ -385,7 +410,7 @@
               <span>Summer 2026&ndash;Present</span>
             </p>
             <p>
-              Building pretraining data pipelines and training infrastructure
+              Building training infrastructure and pretraining data pipelines
               for thousands of GPUs, with contributions to
               <a
                 href="https://github.com/GAIR-NLP/801-30B"
@@ -396,24 +421,25 @@
             </p>
             <ul>
               <li>
-                <strong>Efficient long context training:</strong> Implemented
-                efficient long context CP algorithms for DeepSeek V4 and GLM 5.3
-                Flash family; Optimized kernels under long context; Implemented a
-                sampler that balances attention workloads across data-parallel ranks;
-                authored
+                <strong>Efficient long-context training:</strong> Implemented
+                long-context Context Parallelism (CP) algorithms for the
+                DeepSeek V4 and GLM 5.3 Flash families; optimized kernels under
+                long context; built an attention-balanced data sampler across
+                data-parallel ranks achieving a 2.26&times; throughput speedup
+                (1,126 &rarr; 2,543 TGS) on 256K-context pretraining across 256
+                GPUs (authored
                 <a
                   href="https://github.com/GAIR-NLP/801-30B/blob/main/report.pdf#page=22"
                   target="_blank"
                   rel="noopener noreferrer"
                   >&sect;7.1 of the technical report</a
-                >.
+                >).
               </li>
               <li>
                 <strong>Training infrastructure:</strong> Worked closely with
                 the pretraining team to investigate training issues and implement
-                features. Worked on model support, kernel optimization, dataloader,
-                VL training implementation, checkpoint export and reviewed related
-                pull requests.
+                features across model support, kernel optimization, dataloader,
+                VL training, checkpoint export, and pull request reviews.
               </li>
               <li>
                 <strong>Training reliability:</strong> Developed fault detection
@@ -454,10 +480,15 @@
               <span>Summer 2025</span>
             </p>
             <p>
-              Researching Large Language Models with interests in
-              <em>mid-training</em> and <em>post-training</em> stages. Working
-              on providing efficient training data which incentivizes model's
-              agentic capabilities.
+              Researched LLM <em>mid-training</em> and <em>post-training</em>
+              stages, focusing on efficient training data that improves agentic
+              capabilities (co-authored
+              <a
+                href="https://arxiv.org/pdf/2601.18418"
+                target="_blank"
+                rel="noopener noreferrer"
+                >daVinci-Dev</a
+              >, ICML'26 Spotlight).
             </p>
           </li>
         </ol>
@@ -494,7 +525,7 @@
                   href="https://arxiv.org/pdf/2601.18418"
                   target="_blank"
                   rel="noopener noreferrer"
-                  >davinci-dev: Agent-native mid-training for software
+                  >daVinci-Dev: Agent-native mid-training for software
                   engineering</a
                 ></strong
               >
@@ -514,6 +545,155 @@
                 >Code</a
               >.
             </p>
+          </li>
+        </ol>
+      </section>
+      <section class="projects-section">
+        <h2>Selected Projects</h2>
+        <ol>
+          <li>
+            <p class="hfill">
+              <span>
+                <strong
+                  ><a
+                    href="https://github.com/TheUnknownThing/RCompiler"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    >RCompiler</a
+                  ></strong
+                >
+              </span>
+              <span>Fall 2025 &amp; Spring 2026</span>
+            </p>
+            <p>
+              A C++ implementation of a compiler for a subset of the Rust
+              programming language, with advanced IR optimizations including
+              mem2reg, SCCP, ADCE, strength reduction, and function inlining.
+            </p>
+          </li>
+          <li>
+            <p class="hfill">
+              <span>
+                <strong
+                  ><a
+                    href="https://github.com/TheUnknownThing/R10K-CPU"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    >R10K-CPU</a
+                  ></strong
+                >
+              </span>
+              <span>Fall 2025</span>
+            </p>
+            <p>
+              An RV32I CPU with MIPS R10K-like out-of-order execution,
+              implemented with
+              <a
+                href="https://github.com/synthesys-lab/assassyn"
+                target="_blank"
+                rel="noopener noreferrer"
+                >assassyn</a
+              >. Course project for Computer Systems (Fall 2025) at Shanghai
+              Jiao Tong University, developed by Zhaoyuan Wan and Hanning Wang.
+            </p>
+          </li>
+          <li>
+            <p class="hfill">
+              <span> <strong>Networking Systems</strong></span>
+              <span>Summer 2025</span>
+            </p>
+            <ul>
+              <li>
+                <strong
+                  ><a
+                    href="https://github.com/TheUnknownThing/Quic-Transproxy"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    >Transparent QUIC Proxy</a
+                  ></strong
+                >: Implemented a proxy layer to handle QUIC session forwarding
+                and address translation.
+              </li>
+              <li>
+                <strong
+                  ><a
+                    href="https://github.com/RayZh-hs/neofrp"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    >NeoFRP</a
+                  ></strong
+                >: Built a lightweight reverse proxy (Fast Reverse Proxy style)
+                for tunneling internal services, achieving 70% higher throughput
+                than the original FRP under the same setting.
+              </li>
+            </ul>
+          </li>
+          <li>
+            <p class="hfill">
+              <span>
+                <strong
+                  ><a
+                    href="https://github.com/TheUnknownThing/vscode-acmoj"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    >vscode-acmoj</a
+                  ></strong
+                >
+              </span>
+              <span>Spring 2025</span>
+            </p>
+            <p>
+              A VSCode extension integrating ACMOJ, enabling users to browse
+              problemsets (contests/homework), view problems, submit code, and
+              check submission results without leaving the editor.
+            </p>
+          </li>
+        </ol>
+        <br />
+        <h3><em>Contributed</em></h3>
+        <ol>
+          <li>
+            <p class="hfill">
+              <span>
+                <strong>ACM Class Online Judge</strong>, Developer &amp;
+                Maintainer
+              </span>
+              <span>Aug 2025&ndash;Present</span>
+            </p>
+            <ul>
+              <li>
+                Maintainer of the online judge service used by 9,000+ students
+                across campus.
+              </li>
+              <li>
+                Contributed to judge reliability, web UI maintenance, deployment
+                documentation, and semester course-operation workflows.
+              </li>
+            </ul>
+          </li>
+          <li>
+            <p class="hfill">
+              <span>
+                <strong
+                  ><a
+                    href="https://github.com/volcengine/verl"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    >volcengine/verl</a
+                  ></strong
+                >
+              </span>
+              <span></span>
+            </p>
+            <ul>
+              <li>
+                Fixed a bug in multi-turn tool-calling message handling.
+              </li>
+              <li>
+                Opened an issue and flagged a Qwen3 chat-template bug during
+                rollout.
+              </li>
+            </ul>
           </li>
         </ol>
       </section>
@@ -545,8 +725,8 @@
                 MiniCaddy.
               </li>
               <li>
-                <strong>Led a hands-on session on vibe coding</strong>,
-                introducing students to AI-assisted programming workflows and
+                <strong>Led a hands-on session on AI-assisted programming</strong>,
+                introducing students to agentic coding workflows and
                 fundamentals.
               </li>
             </ul>
@@ -554,7 +734,7 @@
           <li>
             <p class="hfill">
               <span
-                ><strong>Teaching Assistant</strong>, Data Structure (C++)</span
+                ><strong>Teaching Assistant</strong>, Data Structures (C++)</span
               >
               <span>Spring 2026</span>
             </p>
@@ -603,163 +783,14 @@
           </li>
         </ol>
       </section>
-      <section class="projects-section">
-        <h2>Selected Projects</h2>
-        <ol>
-          <li>
-            <p class="hfill">
-              <span>
-                <strong
-                  ><a
-                    href="https://github.com/TheUnknownThing/R10K-CPU"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    >R10K-CPU</a
-                  ></strong
-                >
-              </span>
-              <span>Fall 2025</span>
-            </p>
-            <p>
-              An RV32I CPU with MIPS R10K-like out-of-order execution,
-              implemented with
-              <a
-                href="https://github.com/synthesys-lab/assassyn"
-                target="_blank"
-                rel="noopener noreferrer"
-                >assassyn</a
-              >. Course project for Computer Systems (Fall 2025) at Shanghai
-              Jiao Tong University, developed by Zhaoyuan Wan and Hanning Wang.
-            </p>
-          </li>
-          <li>
-            <p class="hfill">
-              <span>
-                <strong
-                  ><a
-                    href="https://github.com/TheUnknownThing/RCompiler"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    >RCompiler</a
-                  ></strong
-                >
-              </span>
-              <span>Fall 2025 &amp; Spring 2026</span>
-            </p>
-            <p>
-              A C++ implementation of a compiler for a subset of the Rust
-              programming language, with advanced IR optimizations like mem2reg,
-              SCCP, ADCE, strength reduction, and function inlining.
-            </p>
-          </li>
-          <li>
-            <p class="hfill">
-              <span> <strong>Networking Systems</strong></span>
-              <span>Summer 2025</span>
-            </p>
-            <ul>
-              <li>
-                <strong
-                  ><a
-                    href="https://github.com/TheUnknownThing/Quic-Transproxy"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    >Transparent QUIC Proxy</a
-                  ></strong
-                >: Implemented a proxy layer to handle QUIC session forwarding
-                and address translation.
-              </li>
-              <li>
-                <strong
-                  ><a
-                    href="https://github.com/RayZh-hs/neofrp"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    >NeoFRP</a
-                  ></strong
-                >: Built a lightweight reverse proxy (Fast Reverse Proxy style)
-                for tunneling internal services. 70% faster than original FRP in
-                throughput under same setting.
-              </li>
-            </ul>
-          </li>
-          <li>
-            <p class="hfill">
-              <span>
-                <strong
-                  ><a
-                    href="https://github.com/TheUnknownThing/vscode-acmoj"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    >vscode-acmoj</a
-                  ></strong
-                >
-              </span>
-              <span>Spring 2025</span>
-            </p>
-            <p>
-              A simple integration of ACMOJ into VSCode, which allows you to
-              browse problemsets (contests/homework), view problems, submit your
-              code, and check submission results without leaving your editor.
-            </p>
-          </li>
-        </ol>
-        <br />
-        <h3><em>Contributed</em></h3>
-        <ol>
-          <li>
-            <p class="hfill">
-              <span>
-                <strong>ACM Class Online Judge</strong>, programmer and
-                operations
-              </span>
-              <span>Aug 2025–Present</span>
-            </p>
-            <ul>
-              <li>
-                Maintainer of online judge service, used by 9000+ students
-                throughout the campus.
-              </li>
-              <li>
-                Contributed to judge reliability, web UI maintenance, deployment
-                documentation, and semester course-operation workflows.
-              </li>
-            </ul>
-          </li>
-          <li>
-            <p class="hfill">
-              <span>
-                <strong
-                  ><a
-                    href="https://github.com/volcengine/verl"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    >volcengine/verl</a
-                  ></strong
-                >
-              </span>
-              <span></span>
-            </p>
-            <ul>
-              <li>
-                Fixed a bug in multi-turn tool-calling message handling.
-              </li>
-              <li>
-                Opened issue and flagged a Qwen3 chat-template bug during
-                rollout.
-              </li>
-            </ul>
-          </li>
-        </ol>
-      </section>
       <section>
         <h2>Skills</h2>
         <ul>
           <li><strong>Languages:</strong> C++, Rust, Python, TypeScript, Go</li>
           <li>
-            <strong>Interests:</strong> LLM pretraining data and systems;
-            capability-oriented data synthesis; distributed training;
-            performance optimization; networking protocols
+            <strong>Interests:</strong> LLM pretraining systems and data;
+            distributed training; performance optimization; compilers;
+            capability-oriented data synthesis; networking protocols
           </li>
         </ul>
       </section>
@@ -771,13 +802,13 @@
             <strong>Systems:</strong> Computer Architecture, Operating Systems,
             Computer Systems Design Project, Compiler Design and Implementation,
             Advanced Compilers,
-            Principle and Practice of Computer Algorithms (PPCA)
+            Principles and Practice of Computer Algorithms (PPCA)
           </li>
           <li>
             <strong>ML:</strong> Large Language Models, Machine Learning
           </li>
           <li>
-            <strong>Theory:</strong> Convex Optimizations, Mathematical Logic,
+            <strong>Theory:</strong> Convex Optimization, Mathematical Logic,
             Great Ideas in Computer Science, Algorithms Design and Analysis
           </li>
         </ul>
