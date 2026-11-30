@@ -14,11 +14,10 @@
         --bgcolor-outer: #f5f7fa;
         /* --bgcolor-outer: #fff; */
         --bgcolor: #fff;
-        --hr-title: #8c96a4;
-        --hr-section: #c5cdd6;
-        --hr-item: #e4e8ee;
-        --color: #444;
-        --heading-color: #1f2328;
+        --hr-section: #2c3440;
+        --hr-item: #e6e9ee;
+        --color: #333;
+        --heading-color: #111827;
         --font-serif: "Libertinus Serif", serif;
         --font-sans: "Libertinus Sans", sans;
 
@@ -68,14 +67,12 @@
         text-decoration: underline;
       }
       section {
-        padding-top: 1rem;
-        padding-bottom: 0.85rem;
-      }
-      section:not(:last-child) {
-        border-bottom: 1.5px solid var(--hr-section);
+        padding-top: 0.9rem;
+        padding-bottom: 0.35rem;
       }
       section.titlebar {
-        border-bottom: 2px solid var(--hr-title);
+        padding-top: 0.4rem;
+        padding-bottom: 0.6rem;
       }
       section > ol {
         list-style: none;
@@ -121,12 +118,14 @@
         letter-spacing: -0.015625em;
       }
       h2 {
-        font-size: 1.3rem;
-        letter-spacing: -0.008333333em;
+        font-size: 1.2rem;
+        letter-spacing: 0.01em;
+        padding-bottom: 0.2rem;
+        border-bottom: 1.25px solid var(--hr-section);
       }
       section > h2:first-child {
         margin-top: 0;
-        margin-bottom: 0;
+        margin-bottom: 0.45rem;
       }
       strong {
         font-family: var(--font-sans);
@@ -139,13 +138,13 @@
       .projects-section > ol > li,
       .experience-section > ol > li,
       .publications-section > ol > li {
-        margin-top: 0.55rem;
+        margin-top: 0.5rem;
       }
       .projects-section > ol > li:not(:first-child),
       .experience-section > ol > li:not(:first-child),
       .publications-section > ol > li:not(:first-child) {
         position: relative;
-        padding-top: 0.55rem;
+        padding-top: 0.5rem;
       }
       .projects-section > ol > li:not(:first-child)::before,
       .experience-section > ol > li:not(:first-child)::before,
@@ -153,9 +152,9 @@
         content: "";
         position: absolute;
         top: 0;
-        left: 0;
-        width: 72%;
-        border-top: 0.75px solid var(--hr-item);
+        left: 6%;
+        right: 6%;
+        border-top: 0.6px solid var(--hr-item);
       }
       .projects-section > ol > li:first-child,
       .experience-section > ol > li:first-child,
@@ -165,11 +164,11 @@
       .projects-section > ol > li:not(:last-child),
       .experience-section > ol > li:not(:last-child),
       .publications-section > ol > li:not(:last-child) {
-        margin-bottom: 0.5rem;
+        margin-bottom: 0.45rem;
       }
       .projects-section > ol > li > .hfill,
       .experience-section > ol > li > .hfill {
-        margin-bottom: 0.3rem;
+        margin-bottom: 0.25rem;
       }
       .projects-section > ol > li > p:last-child,
       .projects-section > ol > li > ul:last-child,
@@ -178,17 +177,10 @@
         margin-bottom: 0;
       }
       .projects-section > h3 {
-        position: relative;
-        margin-top: 0.75rem;
-        padding-top: 0.55rem;
-      }
-      .projects-section > h3::before {
-        content: "";
-        position: absolute;
-        top: 0;
-        left: 0;
-        width: 72%;
-        border-top: 0.75px solid var(--hr-item);
+        margin-top: 0.7rem;
+        margin-bottom: 0.3rem;
+        font-size: 1rem;
+        color: var(--color);
       }
 
       @media (prefers-color-scheme: dark) {
@@ -197,24 +189,22 @@
           --bgcolor: rgba(255, 255, 255, 0.09);
           --color: rgba(255, 255, 255, 0.87);
           --heading-color: #ffffff;
-          --hr-title: rgba(255, 255, 255, 0.45);
-          --hr-section: rgba(255, 255, 255, 0.28);
-          --hr-item: rgba(255, 255, 255, 0.13);
+          --hr-section: rgba(255, 255, 255, 0.55);
+          --hr-item: rgba(255, 255, 255, 0.14);
         }
       }
 
       @media print {
         @page {
-          margin: 0.42in 0.55in;
+          margin: 0.45in 0.55in;
         }
         html {
           --bgcolor-outer: #fff;
           --bgcolor: #fff;
-          --color: #1a1a1a;
+          --color: #1f1f1f;
           --heading-color: #000;
-          --hr-title: #222;
-          --hr-section: #555;
-          --hr-item: #d4d4d4;
+          --hr-section: #1a1a1a;
+          --hr-item: #dcdcdc;
           font-size: 0.87rem;
         }
         main {
@@ -227,45 +217,49 @@
           padding-right: 0;
         }
         section {
-          padding-top: 0.45rem;
-          padding-bottom: 0.38rem;
-        }
-        section:not(:last-child) {
-          border-bottom: 1.25px solid var(--hr-section);
+          padding-top: 0.5rem;
+          padding-bottom: 0.15rem;
         }
         section.titlebar {
-          border-bottom: 1.75px solid var(--hr-title);
+          padding-top: 0;
+          padding-bottom: 0.25rem;
         }
         p,
         li {
-          margin: 0.19rem 0;
+          margin: 0.18rem 0;
         }
         section > ol > li,
         .projects-section > ol > li,
         .experience-section > ol > li,
         .publications-section > ol > li {
-          margin-top: 0.3rem;
-          margin-bottom: 0.25rem;
+          margin-top: 0.28rem;
+          margin-bottom: 0.24rem;
           break-inside: avoid;
         }
         .projects-section > ol > li:not(:first-child),
         .experience-section > ol > li:not(:first-child),
         .publications-section > ol > li:not(:first-child) {
-          padding-top: 0.3rem;
+          padding-top: 0.28rem;
         }
         .projects-section > ol > li:not(:first-child)::before,
         .experience-section > ol > li:not(:first-child)::before,
-        .publications-section > ol > li:not(:first-child)::before,
-        .projects-section > h3::before {
-          width: 68%;
-          border-top: 0.6px solid var(--hr-item);
+        .publications-section > ol > li:not(:first-child)::before {
+          left: 6%;
+          right: 6%;
+          border-top: 0.5px solid var(--hr-item);
         }
         .projects-section > h3 {
-          margin-top: 0.4rem;
-          padding-top: 0.32rem;
+          margin-top: 0.45rem;
+          margin-bottom: 0.2rem;
+          font-size: 0.96rem;
         }
         h2 {
-          font-size: 1.15rem;
+          font-size: 1.08rem;
+          padding-bottom: 0.14rem;
+          border-bottom: 1.15px solid var(--hr-section);
+        }
+        section > h2:first-child {
+          margin-bottom: 0.32rem;
         }
         h2,
         h3 {
