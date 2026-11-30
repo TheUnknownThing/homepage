@@ -423,11 +423,9 @@
               <li>
                 <strong>Efficient long-context training:</strong> Implemented
                 long-context Context Parallelism (CP) algorithms for the
-                DeepSeek V4 and GLM 5.3 Flash families; optimized kernels under
-                long context; built an attention-balanced data sampler across
-                data-parallel ranks achieving a 2.26&times; throughput speedup
-                (1,126 &rarr; 2,543 TGS) on 256K-context pretraining across 256
-                GPUs (authored
+                DeepSeek V4 and GLM 5.3 Flash families, optimized kernels under
+                long context, and implemented an attention-balanced data sampler
+                across data-parallel ranks (authored
                 <a
                   href="https://github.com/GAIR-NLP/801-30B/blob/main/report.pdf#page=22"
                   target="_blank"
@@ -553,6 +551,19 @@
       <section class="projects-section">
         <h2>Selected Projects</h2>
         <ol>
+          <li>
+            <p class="hfill">
+              <span>
+                <strong>In-house Distributed LLM Training Framework</strong>
+                <em>(open-sourcing soon)</em>
+              </span>
+              <span>Summer 2026&ndash;Present</span>
+            </p>
+            <p>
+              A highly optimized, PyTorch-based distributed pretraining
+              framework powering thousands of GPUs.
+            </p>
+          </li>
           <li>
             <p class="hfill">
               <span>
