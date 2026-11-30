@@ -14,8 +14,11 @@
         --bgcolor-outer: #f5f7fa;
         /* --bgcolor-outer: #fff; */
         --bgcolor: #fff;
-        --hr-color: #e5e7ea;
+        --hr-title: #8c96a4;
+        --hr-section: #c5cdd6;
+        --hr-item: #e4e8ee;
         --color: #444;
+        --heading-color: #1f2328;
         --font-serif: "Libertinus Serif", serif;
         --font-sans: "Libertinus Sans", sans;
 
@@ -47,6 +50,7 @@
       .hfill > :first-child {
         flex: 1 1 auto;
         min-width: 0;
+        text-align: left;
       }
       .hfill > :last-child {
         flex: 0 0 auto;
@@ -65,10 +69,13 @@
       }
       section {
         padding-top: 1rem;
-        padding-bottom: 0.8rem;
+        padding-bottom: 0.85rem;
       }
       section:not(:last-child) {
-        border-bottom: 1px solid var(--hr-color);
+        border-bottom: 1.5px solid var(--hr-section);
+      }
+      section.titlebar {
+        border-bottom: 2px solid var(--hr-title);
       }
       section > ol {
         list-style: none;
@@ -104,6 +111,7 @@
       h5,
       h6 {
         font-family: var(--font-sans);
+        color: var(--heading-color);
         /* font-weight: normal; */
         margin: 0.4rem 0;
       }
@@ -128,45 +136,59 @@
       li {
         margin: 0.35rem 0;
       }
-      .projects-section > ol > li {
-        margin-top: 0.45rem;
-        padding-top: 0.35rem;
+      .projects-section > ol > li,
+      .experience-section > ol > li,
+      .publications-section > ol > li {
+        margin-top: 0.55rem;
       }
-      .projects-section > ol > li:not(:first-child) {
-        border-top: 0.5px solid var(--hr-color);
+      .projects-section > ol > li:not(:first-child),
+      .experience-section > ol > li:not(:first-child),
+      .publications-section > ol > li:not(:first-child) {
+        position: relative;
+        padding-top: 0.55rem;
       }
-      .projects-section > ol > li:first-child {
+      .projects-section > ol > li:not(:first-child)::before,
+      .experience-section > ol > li:not(:first-child)::before,
+      .publications-section > ol > li:not(:first-child)::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 72%;
+        border-top: 0.75px solid var(--hr-item);
+      }
+      .projects-section > ol > li:first-child,
+      .experience-section > ol > li:first-child,
+      .publications-section > ol > li:first-child {
         padding-top: 0;
       }
-      .projects-section > ol > li:not(:last-child) {
-        margin-bottom: 0.45rem;
+      .projects-section > ol > li:not(:last-child),
+      .experience-section > ol > li:not(:last-child),
+      .publications-section > ol > li:not(:last-child) {
+        margin-bottom: 0.5rem;
       }
-      .projects-section > ol > li > .hfill {
-        margin-bottom: 0.3rem;
-      }
-      .projects-section > ol > li > p:last-child,
-      .projects-section > ol > li > ul:last-child {
-        margin-bottom: 0;
-      }
-      .experience-section > ol > li {
-        margin-top: 0.45rem;
-        padding-top: 0.35rem;
-      }
-      .experience-section > ol > li:not(:first-child) {
-        border-top: 0.5px solid var(--hr-color);
-      }
-      .experience-section > ol > li:first-child {
-        padding-top: 0;
-      }
-      .experience-section > ol > li:not(:last-child) {
-        margin-bottom: 0.45rem;
-      }
+      .projects-section > ol > li > .hfill,
       .experience-section > ol > li > .hfill {
         margin-bottom: 0.3rem;
       }
+      .projects-section > ol > li > p:last-child,
+      .projects-section > ol > li > ul:last-child,
       .experience-section > ol > li > p:last-child,
       .experience-section > ol > li > ul:last-child {
         margin-bottom: 0;
+      }
+      .projects-section > h3 {
+        position: relative;
+        margin-top: 0.75rem;
+        padding-top: 0.55rem;
+      }
+      .projects-section > h3::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 72%;
+        border-top: 0.75px solid var(--hr-item);
       }
 
       @media (prefers-color-scheme: dark) {
@@ -174,7 +196,10 @@
           --bgcolor-outer: #121212;
           --bgcolor: rgba(255, 255, 255, 0.09);
           --color: rgba(255, 255, 255, 0.87);
-          --hr-color: rgba(255, 255, 255, 0.2);
+          --heading-color: #ffffff;
+          --hr-title: rgba(255, 255, 255, 0.45);
+          --hr-section: rgba(255, 255, 255, 0.28);
+          --hr-item: rgba(255, 255, 255, 0.13);
         }
       }
 
@@ -185,9 +210,12 @@
         html {
           --bgcolor-outer: #fff;
           --bgcolor: #fff;
-          --color: #000;
-          --hr-color: rgba(0, 0, 0, 0.12);
-          font-size: 0.88rem;
+          --color: #1a1a1a;
+          --heading-color: #000;
+          --hr-title: #222;
+          --hr-section: #555;
+          --hr-item: #d4d4d4;
+          font-size: 0.87rem;
         }
         main {
           max-width: initial;
@@ -199,20 +227,42 @@
           padding-right: 0;
         }
         section {
-          padding-top: 0.42rem;
-          padding-bottom: 0.32rem;
+          padding-top: 0.45rem;
+          padding-bottom: 0.38rem;
+        }
+        section:not(:last-child) {
+          border-bottom: 1.25px solid var(--hr-section);
+        }
+        section.titlebar {
+          border-bottom: 1.75px solid var(--hr-title);
         }
         p,
         li {
-          margin: 0.2rem 0;
+          margin: 0.19rem 0;
         }
         section > ol > li,
         .projects-section > ol > li,
-        .experience-section > ol > li {
-          margin-top: 0.25rem;
+        .experience-section > ol > li,
+        .publications-section > ol > li {
+          margin-top: 0.3rem;
           margin-bottom: 0.25rem;
-          padding-top: 0.2rem;
           break-inside: avoid;
+        }
+        .projects-section > ol > li:not(:first-child),
+        .experience-section > ol > li:not(:first-child),
+        .publications-section > ol > li:not(:first-child) {
+          padding-top: 0.3rem;
+        }
+        .projects-section > ol > li:not(:first-child)::before,
+        .experience-section > ol > li:not(:first-child)::before,
+        .publications-section > ol > li:not(:first-child)::before,
+        .projects-section > h3::before {
+          width: 68%;
+          border-top: 0.6px solid var(--hr-item);
+        }
+        .projects-section > h3 {
+          margin-top: 0.4rem;
+          padding-top: 0.32rem;
         }
         h2 {
           font-size: 1.15rem;
@@ -493,7 +543,7 @@
           </li>
         </ol>
       </section>
-      <section>
+      <section class="publications-section">
         <h2>Publications &amp; Technical Reports</h2>
         <ol>
           <li>
@@ -662,7 +712,6 @@
             </p>
           </li>
         </ol>
-        <br />
         <h3><em>Contributed</em></h3>
         <ol>
           <li>
