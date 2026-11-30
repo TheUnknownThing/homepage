@@ -15,7 +15,6 @@
         /* --bgcolor-outer: #fff; */
         --bgcolor: #fff;
         --hr-section: #2c3440;
-        --hr-item: #e6e9ee;
         --color: #333;
         --heading-color: #111827;
         --font-serif: "Libertinus Serif", serif;
@@ -138,33 +137,17 @@
       .projects-section > ol > li,
       .experience-section > ol > li,
       .publications-section > ol > li {
-        margin-top: 0.5rem;
-      }
-      .projects-section > ol > li:not(:first-child),
-      .experience-section > ol > li:not(:first-child),
-      .publications-section > ol > li:not(:first-child) {
-        position: relative;
-        padding-top: 0.5rem;
-      }
-      .projects-section > ol > li:not(:first-child)::before,
-      .experience-section > ol > li:not(:first-child)::before,
-      .publications-section > ol > li:not(:first-child)::before {
-        content: "";
-        position: absolute;
-        top: 0;
-        left: 6%;
-        right: 6%;
-        border-top: 0.6px solid var(--hr-item);
+        margin-top: 0.65rem;
       }
       .projects-section > ol > li:first-child,
       .experience-section > ol > li:first-child,
       .publications-section > ol > li:first-child {
-        padding-top: 0;
+        margin-top: 0;
       }
       .projects-section > ol > li:not(:last-child),
       .experience-section > ol > li:not(:last-child),
       .publications-section > ol > li:not(:last-child) {
-        margin-bottom: 0.45rem;
+        margin-bottom: 0.65rem;
       }
       .projects-section > ol > li > .hfill,
       .experience-section > ol > li > .hfill {
@@ -177,8 +160,8 @@
         margin-bottom: 0;
       }
       .projects-section > h3 {
-        margin-top: 0.7rem;
-        margin-bottom: 0.3rem;
+        margin-top: 0.85rem;
+        margin-bottom: 0.35rem;
         font-size: 1rem;
         color: var(--color);
       }
@@ -190,7 +173,6 @@
           --color: rgba(255, 255, 255, 0.87);
           --heading-color: #ffffff;
           --hr-section: rgba(255, 255, 255, 0.55);
-          --hr-item: rgba(255, 255, 255, 0.14);
         }
       }
 
@@ -204,7 +186,6 @@
           --color: #1f1f1f;
           --heading-color: #000;
           --hr-section: #1a1a1a;
-          --hr-item: #dcdcdc;
           font-size: 0.87rem;
         }
         main {
@@ -217,7 +198,7 @@
           padding-right: 0;
         }
         section {
-          padding-top: 0.5rem;
+          padding-top: 0.55rem;
           padding-bottom: 0.15rem;
         }
         section.titlebar {
@@ -232,25 +213,25 @@
         .projects-section > ol > li,
         .experience-section > ol > li,
         .publications-section > ol > li {
-          margin-top: 0.28rem;
-          margin-bottom: 0.24rem;
+          margin-top: 0.42rem;
+          margin-bottom: 0.42rem;
           break-inside: avoid;
         }
-        .projects-section > ol > li:not(:first-child),
-        .experience-section > ol > li:not(:first-child),
-        .publications-section > ol > li:not(:first-child) {
-          padding-top: 0.28rem;
+        section > ol > li:first-child,
+        .projects-section > ol > li:first-child,
+        .experience-section > ol > li:first-child,
+        .publications-section > ol > li:first-child {
+          margin-top: 0;
         }
-        .projects-section > ol > li:not(:first-child)::before,
-        .experience-section > ol > li:not(:first-child)::before,
-        .publications-section > ol > li:not(:first-child)::before {
-          left: 6%;
-          right: 6%;
-          border-top: 0.5px solid var(--hr-item);
+        section > ol > li:last-child,
+        .projects-section > ol > li:last-child,
+        .experience-section > ol > li:last-child,
+        .publications-section > ol > li:last-child {
+          margin-bottom: 0;
         }
         .projects-section > h3 {
-          margin-top: 0.45rem;
-          margin-bottom: 0.2rem;
+          margin-top: 0.55rem;
+          margin-bottom: 0.25rem;
           font-size: 0.96rem;
         }
         h2 {
@@ -259,7 +240,7 @@
           border-bottom: 1.15px solid var(--hr-section);
         }
         section > h2:first-child {
-          margin-bottom: 0.32rem;
+          margin-bottom: 0.36rem;
         }
         h2,
         h3 {
