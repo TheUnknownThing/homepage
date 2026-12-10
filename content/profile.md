@@ -8,12 +8,12 @@ github: theunknownthing
 twitter: Hanning__Wang
 cv: ./cv
 avatar: assets/avatar.jpg
-updated: November 2026
+updated: December 2026
 ---
 
 I am an undergraduate in the [ACM Honors Class](https://acm.sjtu.edu.cn) at [Shanghai Jiao Tong University](https://www.sjtu.edu.cn) and a research intern at the [Shanghai Innovation Institute](https://sii.edu.cn), co-advised by [Dr. Pengfei Liu](https://scholar.google.com/citations?user=oIz_CYEAAAAJ&hl=en) and [Dr. Siyuan Feng](https://syfeng.net). I work on **systems and data for large-scale LLM pretraining**.
 
-I contributed to [**801-30B-A3B-Base**](https://github.com/GAIR-NLP/801-30B), a 30B-parameter mixture-of-experts model trained from scratch on 11.8T tokens. My work spans efficient long-context training, distributed training infrastructure, and large-scale data acquisition, processing, retrieval, and synthesis. See our [technical report](https://github.com/GAIR-NLP/801-30B/blob/main/report.pdf).
+I co-authored [**DModel**](https://arxiv.org/pdf/2612.15224), a distributed training framework for hybrid-parallel foundation model training, and contributed to pretraining [**Nex N3-266B-Base**](https://github.com/sii-nex/Nex-N3-266B-Base/blob/main/report.pdf) and [**801-30B-A3B-Base**](https://github.com/GAIR-NLP/801-30B/blob/main/report.pdf). My work spans efficient long-context training, resilient distributed training infrastructure, and large-scale data acquisition, processing, retrieval, and synthesis.
 
 ## Research Experience
 
@@ -31,11 +31,11 @@ I contributed to [**801-30B-A3B-Base**](https://github.com/GAIR-NLP/801-30B), a 
         <span class="research-experience-date">Summer 2026&ndash;Present</span>
       </div>
       <p class="research-experience-advisors">Co-advised by <a href="https://scholar.google.com/citations?user=oIz_CYEAAAAJ&amp;hl=en">Dr. Pengfei Liu</a> and <a href="https://syfeng.net">Dr. Siyuan Feng</a>.</p>
-      <p>Building training infrastructure and pretraining data pipelines for thousands of GPUs, with contributions to <a href="https://github.com/GAIR-NLP/801-30B">801-30B-A3B-Base</a>.</p>
+      <p>Building distributed training infrastructure (<a href="https://arxiv.org/pdf/2612.15224">DModel</a>) and pretraining data pipelines for thousands of GPUs, powering the pretraining of <a href="https://github.com/sii-nex/Nex-N3-266B-Base/blob/main/report.pdf">Nex N3-266B-Base</a> and <a href="https://github.com/GAIR-NLP/801-30B/blob/main/report.pdf">801-30B-A3B-Base</a>.</p>
       <ul>
-        <li><strong>Efficient long-context training:</strong> Implemented long-context Context Parallelism (CP) algorithms for the DeepSeek V4 and GLM 5.3 Flash families, optimized kernels under long context, and implemented an attention-balanced data sampler across data-parallel ranks (authored <a href="https://github.com/GAIR-NLP/801-30B/blob/main/report.pdf#page=22">&sect;7.1 of the technical report</a>).</li>
-        <li><strong>Training infrastructure:</strong> Worked closely with the pretraining team to investigate training issues and implement features across model support, kernel optimization, dataloader, VL training, checkpoint export, and pull request reviews.</li>
-        <li><strong>Training reliability:</strong> Developed fault detection and rapid recovery mechanisms for large-scale distributed training, enabling timely identification of training failures and fast restoration.</li>
+        <li><strong>Efficient long-context training:</strong> Designed and implemented long-context Context Parallelism (CP) with dependency-aware communication overlap for the DeepSeek V4 and GLM 5.3 Flash families, optimized kernels under million-token contexts, and implemented an attention-balanced data sampler across data-parallel ranks (authored <a href="https://arxiv.org/pdf/2612.15224#page=10">&sect;4 of DModel</a>).</li>
+        <li><strong>Training infrastructure:</strong> Contributed to <a href="https://arxiv.org/pdf/2612.15224">DModel</a> and worked closely with the pretraining team to investigate training issues and implement features across model support, kernel optimization, dataloader, VL training, checkpoint export, and pull request reviews.</li>
+        <li><strong>Training reliability:</strong> Developed asynchronous state snapshotting, fault detection and attribution, and fast recovery mechanisms for large-scale distributed training (authored <a href="https://arxiv.org/pdf/2612.15224#page=18">&sect;7 of DModel</a>).</li>
         <li><strong>Data acquisition and retrieval:</strong> Crawled hundreds of terabytes of raw PDF data and helped scale the midtraining data retrieval pipeline.</li>
         <li><strong>Data processing and synthesis:</strong> Built PDF and code data processing and retrieval pipelines, and capability-oriented data synthesis pipelines.</li>
       </ul>
@@ -61,6 +61,14 @@ I contributed to [**801-30B-A3B-Base**](https://github.com/GAIR-NLP/801-30B), a 
 
 ## Publications & Technical Reports
 
+- **DModel: Scheduling Communication-Computation Overlap for Hybrid-Parallel Foundation Model Training**  
+  Zhixin Wang, Junwei Chen, Lantian Zhang, **Hanning Wang**, Zhaocheng Li, Yaling Liang, Shun Ye, Ruihang Zhang, Tianyi Zhou, Kang Yu, Xiaohe Hu, Siyuan Feng.  
+  *arXiv:2612.15224, 2026.* (Authored §4 & §7) [Paper](https://arxiv.org/pdf/2612.15224)
+
+- **Nex N3-266B-Base Technical Report: Scaling Human Supervision to the Full Pre-training Corpus**  
+  Shanghai Innovation Institute (**Hanning Wang**, contributor).  
+  *Technical report, 2026.* [Report](https://github.com/sii-nex/Nex-N3-266B-Base/blob/main/report.pdf) · [Project](https://github.com/sii-nex/Nex-N3-266B-Base)
+
 - **No Second Run: Does RSI Stop at Frontier Pre-training?**
   SII & Xinxu AI (**Hanning Wang**, contributor).
   *Technical report, 2026.* [Report](https://github.com/GAIR-NLP/801-30B/blob/main/report.pdf) · [Project](https://github.com/GAIR-NLP/801-30B)
@@ -71,7 +79,7 @@ I contributed to [**801-30B-A3B-Base**](https://github.com/GAIR-NLP/801-30B), a 
 
 ## Selected Projects
 
-- **In-house Distributed LLM Training Framework** *(open-sourcing soon)* — A highly optimized, PyTorch-based pretraining framework powering thousands of GPUs.
+- [**DModel**](https://arxiv.org/pdf/2612.15224) — A PyTorch-based distributed training framework for hybrid-parallel foundation model training with coordinated communication-computation overlap, powering Nex N2.6, Nex N3-30B, and Nex N3-266B.
 - [**RCompiler**](https://github.com/theunknownthing/RCompiler) — A C++ compiler for a subset of Rust with SSA/IR optimizations including `mem2reg`, SCCP, ADCE, strength reduction, and function inlining.
 - [**R10K-CPU**](https://github.com/theunknownthing/R10K-CPU) — An RV32I CPU with MIPS R10K-style out-of-order execution implemented in [assassyn](https://github.com/synthesys-lab/assassyn).
 

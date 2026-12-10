@@ -435,42 +435,64 @@
               <span>Summer 2026&ndash;Present</span>
             </p>
             <p>
-              Building training infrastructure and pretraining data pipelines
-              for thousands of GPUs, with contributions to
+              Building distributed training infrastructure (<a
+                href="https://arxiv.org/pdf/2612.15224"
+                target="_blank"
+                rel="noopener noreferrer"
+                >DModel</a
+              >) and pretraining data pipelines for thousands of GPUs, powering
+              the pretraining of
               <a
-                href="https://github.com/GAIR-NLP/801-30B"
+                href="https://github.com/sii-nex/Nex-N3-266B-Base/blob/main/report.pdf"
+                target="_blank"
+                rel="noopener noreferrer"
+                >Nex N3-266B-Base</a
+              >
+              and
+              <a
+                href="https://github.com/GAIR-NLP/801-30B/blob/main/report.pdf"
                 target="_blank"
                 rel="noopener noreferrer"
                 >801-30B-A3B-Base</a
-              >, a 30B-parameter MoE model trained from scratch on 11.8T tokens.
+              >.
             </p>
             <ul>
               <li>
-                <strong>Efficient long-context training:</strong> Implemented
-                long-context Context Parallelism (CP) algorithms for the
-                DeepSeek V4 and GLM 5.3 Flash families, optimized kernels under
-                long context, and implemented an attention-balanced data sampler
+                <strong>Efficient long-context training:</strong> Designed and
+                implemented long-context Context Parallelism (CP) with
+                dependency-aware communication overlap for the DeepSeek V4 and
+                GLM 5.3 Flash families, optimized kernels under million-token
+                contexts, and implemented an attention-balanced data sampler
                 across data-parallel ranks (authored
                 <a
-                  href="https://github.com/GAIR-NLP/801-30B/blob/main/report.pdf#page=22"
+                  href="https://arxiv.org/pdf/2612.15224#page=10"
                   target="_blank"
                   rel="noopener noreferrer"
-                  >&sect;7.1 of the technical report</a
+                  >&sect;4 of DModel</a
                 >).
               </li>
               <li>
-                <strong>Training infrastructure:</strong> Contributed to our
-                in-house, highly optimized PyTorch-based distributed training
-                framework (open-sourcing soon), working closely with the
-                pretraining team on model support, kernel optimization,
-                dataloader, VL training, checkpoint export, and pull request
-                reviews.
+                <strong>Training infrastructure:</strong> Contributed to
+                <a
+                  href="https://arxiv.org/pdf/2612.15224"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  >DModel</a
+                >, working closely with the pretraining team on model support,
+                kernel optimization, dataloader, VL training, checkpoint export,
+                and pull request reviews.
               </li>
               <li>
-                <strong>Training reliability:</strong> Developed fault detection
-                and rapid recovery mechanisms for large-scale distributed training,
-                enabling timely identification of training failures and fast
-                restoration.
+                <strong>Training reliability:</strong> Developed asynchronous
+                state snapshotting, fault detection and attribution, and fast
+                recovery mechanisms for large-scale distributed training
+                (authored
+                <a
+                  href="https://arxiv.org/pdf/2612.15224#page=18"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  >&sect;7 of DModel</a
+                >).
               </li>
               <li>
                 <strong>Data acquisition and retrieval:</strong> Crawled
@@ -521,6 +543,66 @@
       <section class="publications-section">
         <h2>Publications &amp; Technical Reports</h2>
         <ol>
+          <li>
+            <p>
+              <strong
+                ><a
+                  href="https://arxiv.org/pdf/2612.15224"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  >DModel: Scheduling Communication-Computation Overlap for
+                  Hybrid-Parallel Foundation Model Training</a
+                ></strong
+              >
+            </p>
+            <p>
+              Zhixin Wang, Junwei Chen, Lantian Zhang,
+              <strong>Hanning Wang</strong>, Zhaocheng Li, Yaling Liang, Shun
+              Ye, Ruihang Zhang, Tianyi Zhou, Kang Yu, Xiaohe Hu, Siyuan Feng.
+            </p>
+            <p>
+              <em>arXiv:2612.15224, 2026.</em> Authored
+              <a
+                href="https://arxiv.org/pdf/2612.15224#page=10"
+                target="_blank"
+                rel="noopener noreferrer"
+                >&sect;4</a
+              >
+              &amp;
+              <a
+                href="https://arxiv.org/pdf/2612.15224#page=18"
+                target="_blank"
+                rel="noopener noreferrer"
+                >&sect;7</a
+              >.
+            </p>
+          </li>
+          <li>
+            <p>
+              <strong
+                ><a
+                  href="https://github.com/sii-nex/Nex-N3-266B-Base/blob/main/report.pdf"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  >Nex N3-266B-Base Technical Report: Scaling Human Supervision
+                  to the Full Pre-training Corpus</a
+                ></strong
+              >
+            </p>
+            <p>
+              Shanghai Innovation Institute (<strong>Hanning Wang</strong>,
+              contributor).
+            </p>
+            <p>
+              <em>Technical report, 2026.</em>
+              <a
+                href="https://github.com/sii-nex/Nex-N3-266B-Base"
+                target="_blank"
+                rel="noopener noreferrer"
+                >Project</a
+              >.
+            </p>
+          </li>
           <li>
             <p>
               <strong
@@ -579,14 +661,22 @@
           <li>
             <p class="hfill">
               <span>
-                <strong>In-house Distributed LLM Training Framework</strong>
-                <em>(open-sourcing soon)</em>
+                <strong
+                  ><a
+                    href="https://arxiv.org/pdf/2612.15224"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    >DModel</a
+                  ></strong
+                >
               </span>
               <span>Summer 2026&ndash;Present</span>
             </p>
             <p>
-              A highly optimized, PyTorch-based distributed pretraining
-              framework powering thousands of GPUs.
+              PyTorch-based distributed training framework for hybrid-parallel
+              foundation model training with coordinated
+              communication-computation overlap, powering Nex N2.6, Nex N3-30B,
+              and Nex N3-266B across thousands of GPUs.
             </p>
           </li>
           <li>
@@ -705,30 +795,6 @@
               <li>
                 Contributed to judge reliability, web UI maintenance, deployment
                 documentation, and semester course-operation workflows.
-              </li>
-            </ul>
-          </li>
-          <li>
-            <p class="hfill">
-              <span>
-                <strong
-                  ><a
-                    href="https://github.com/volcengine/verl"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    >volcengine/verl</a
-                  ></strong
-                >
-              </span>
-              <span></span>
-            </p>
-            <ul>
-              <li>
-                Fixed a bug in multi-turn tool-calling message handling.
-              </li>
-              <li>
-                Opened an issue and flagged a Qwen3 chat-template bug during
-                rollout.
               </li>
             </ul>
           </li>

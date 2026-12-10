@@ -1,14 +1,15 @@
 ---
 title: Projects
 description: Selected research and open-source projects.
-updated: November 2026
+updated: December 2026
 ---
 
 ## Open Source
 
-### In-house Distributed LLM Training Framework *(open-sourcing soon)*
+### DModel
+**[Paper](https://arxiv.org/pdf/2612.15224)**
 
-A highly optimized, PyTorch-based distributed training framework powering thousands of GPUs for large-scale LLM pretraining. Contributed to long-context Context Parallelism, kernel optimization, attention-balanced data sampling, model support, VL training, and fault recovery.
+A PyTorch-based distributed training framework for hybrid-parallel foundation model training with coordinated communication-computation overlap across FSDP2, expert parallelism, and context parallelism, powering Nex N2.6, Nex N3-30B, and Nex N3-266B across thousands of GPUs. Authored Context Parallelism (§4) and Resilient Training and Fast Recovery (§7), and contributed to kernel optimization, attention-balanced data sampling, model support, and VL training.
 
 *Technologies: Python, PyTorch, Distributed Training*
 
@@ -58,12 +59,3 @@ An RV32I CPU with MIPS R10K-like out-of-order execution, implemented with [assas
 A transparent proxy built on QUIC for session forwarding and address translation.
 
 *Technologies: Go, QUIC*
-
----
-
-## Contributed Projects
-
-### volcengine/verl
-**[GitHub](https://github.com/volcengine/verl)** · ⭐ 18.4k · *contributor*
-
-verl: Volcano Engine Reinforcement Learning for LLMs
